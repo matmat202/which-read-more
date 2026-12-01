@@ -44,7 +44,14 @@ eq('the shared link names its day', L.shareURL('2026-10-26'), 'https://matmat202
 eq('top url', L.topURL('all-access', '2026-10-26'), 'https://wikimedia.org/api/rest_v1/metrics/pageviews/top/en.wikipedia/all-access/2026/10/26');
 const du = new URL(L.descriptionURL(['Al_Pacino', 'A&B']));
 eq('description url asks for CORS, descriptions and disambiguation', [du.origin, du.searchParams.get('origin'), du.searchParams.get('prop'), du.searchParams.get('titles')],
-  ['https://en.wikipedia.org', '*', 'description|pageprops', 'Al_Pacino|A&B']);
+  ['https://en.wikipedia.org', '*', 'description|pageprops|pageimages', 'Al_Pacino|A&B']);
+eq('description url asks for one thumbnail per title of a full batch', [du.searchParams.get('piprop'), du.searchParams.get('pilimit')], ['thumbnail', '50']);
+eq('thumb: Wikimedia only, tracking query dropped', [
+  L.thumb({ source: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/M.jpg/250px-M.jpg?utm_source=en.wikipedia.org' }),
+  L.thumb({ source: 'https://upload.wikimedia.org/wikipedia/commons/a/ab/X.png' }),
+  L.thumb({ source: 'https://evil.example/x.jpg' }), L.thumb({ source: 'http://upload.wikimedia.org/x.jpg' }),
+  L.thumb({ source: 'https://upload.wikimedia.org.evil.example/x.jpg' }), L.thumb(undefined), L.thumb({})],
+  ['https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/M.jpg/250px-M.jpg', 'https://upload.wikimedia.org/wikipedia/commons/a/ab/X.png', '', '', '', '', '']);
 eq('share', L.shareText('2026-10-26', [true, false, true]), 'Which Read More? 2026-10-26: 2/3\n🟩🟥🟩');
 eq('streak', [L.streak(['2026-10-24', '2026-10-25', '2026-10-26'], '2026-10-26'), L.streak(['2026-10-24', '2026-10-25'], '2026-10-26'),
   L.streak(['2026-10-23', '2026-10-25'], '2026-10-26'), L.streak([], '2026-10-26'), L.streak(['2026-02-28', '2026-03-01'], '2026-03-01')], [3, 2, 1, 0, 2]);
@@ -88,11 +95,12 @@ eq('kept: near misses are not blocked', kept.filter(([t, d]) => !L.allowed(t, A(
 
 const api = { query: { normalized: [{ from: 'Al_Pacino', to: 'Al Pacino' }, { from: 'USA', to: 'USA' }],
   redirects: [{ from: 'USA', to: 'United States' }],
-  pages: [{ title: 'Al Pacino', description: 'American actor' }, { title: 'United States', description: 'Country', pageprops: {} },
+  pages: [{ title: 'Al Pacino', description: 'American actor', thumbnail: { source: 'https://upload.wikimedia.org/a/Al.jpg?x=1', width: 160, height: 200 } },
+    { title: 'United States', description: 'Country', pageprops: {} },
     { title: 'Sex', description: 'Topics', pageprops: { disambiguation: '' } }, { title: 'Nope', missing: true }] } };
 eq('descriptions map back to the titles asked', L.readDescriptions(api), {
-  Al_Pacino: { d: 'American actor', dab: false, missing: false }, USA: { d: 'Country', dab: false, missing: false },
-  Sex: { d: 'Topics', dab: true, missing: false }, Nope: { d: '', dab: false, missing: true } });
+  Al_Pacino: { d: 'American actor', dab: false, missing: false, img: 'https://upload.wikimedia.org/a/Al.jpg' }, USA: { d: 'Country', dab: false, missing: false, img: '' },
+  Sex: { d: 'Topics', dab: true, missing: false, img: '' }, Nope: { d: '', dab: false, missing: true, img: '' } });
 eq('descriptions from nothing', L.readDescriptions(undefined), {});
 
 // --- the day's ten on a made-up list ------------------------------------------------------

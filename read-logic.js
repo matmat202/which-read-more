@@ -71,14 +71,24 @@ export function readDescriptions(json) {
   for (const n of q.redirects || []) back.set(n.to, back.get(n.from) || n.from);
   const out = {};
   for (const p of q.pages || []) {
-    out[back.get(p.title) || p.title] = { d: p.description || '', dab: !!(p.pageprops && 'disambiguation' in p.pageprops), missing: !!p.missing };
+    out[back.get(p.title) || p.title] = { d: p.description || '', dab: !!(p.pageprops && 'disambiguation' in p.pageprops), missing: !!p.missing,
+      img: thumb(p.thumbnail) };
   }
   return out;
 }
 
+// The article's lead image, when it is a free one (pageimages' default): a film's poster is
+// not, so about half the cards have none. Only Wikimedia's own image server is trusted, and
+// the tracking query it appends is dropped.
+export function thumb(t) {
+  const src = t && typeof t.source === 'string' ? t.source : '';
+  return /^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(src) ? src.split('?')[0] : '';
+}
+
 export function descriptionURL(titles) {
   const q = new URLSearchParams({ action: 'query', format: 'json', formatversion: '2', origin: '*', redirects: '1',
-    prop: 'description|pageprops', ppprop: 'disambiguation', titles: titles.join('|') });
+    prop: 'description|pageprops|pageimages', ppprop: 'disambiguation', piprop: 'thumbnail', pithumbsize: '160', pilimit: '50',
+    titles: titles.join('|') });
   return `${API}?${q}`;
 }
 

@@ -77,7 +77,7 @@ function save() {
   }
 }
 
-const side = (i) => ({ t: CANDS[i].t, name: L.nice(CANDS[i].t), v: CANDS[i].v, d: INFO[CANDS[i].t].d });
+const side = (i) => ({ t: CANDS[i].t, name: L.nice(CANDS[i].t), v: CANDS[i].v, d: INFO[CANDS[i].t].d, img: INFO[CANDS[i].t].img || '' });
 const at = (k) => { const [i, j] = game.rounds[k]; return { a: side(i), b: side(j) }; };
 const marks = () => game.picks.map((p, k) => { const { a, b } = at(k); return L.isRight(a.v, b.v, p); });
 const wiki = (t) => `https://en.wikipedia.org/wiki/${encodeURIComponent(t)}`;
@@ -108,8 +108,22 @@ function drawRound(k, answered) {
   $('round').textContent = `${game.practice ? 'Practice · ' : ''}Round ${k + 1} of ${game.rounds.length}`;
   const hi = L.higherIndex(a.v, b.v);
   const btns = [...$('pick').querySelectorAll('button')];
+  // A face or a poster is often what a player knows an article by. About half have a free
+  // lead image; when only one does, the other gets its initial so the names stay level, and
+  // when neither does the slot goes. Rebuilt every round: a card must never keep the last
+  // round's picture.
+  const pics = !!(a.img || b.img);
   [a, b].forEach((c, i) => {
     const el = btns[i];
+    const pic = el.querySelector('.pic');
+    pic.hidden = !pics;
+    const key = pics ? c.img || c.name : '';
+    if (pic.dataset.k === key) { /* the same round, answered: keep the picture, no flicker */ }
+    else if (pic.dataset.k = key, pic.replaceChildren(), pics && c.img) {
+      const img = new Image(); img.alt = ''; img.decoding = 'async'; img.src = c.img;
+      img.onerror = () => { if (img.parentNode === pic) pic.replaceChildren(c.name.charAt(0)); };
+      pic.append(img);
+    } else if (pics) pic.append(c.name.charAt(0));
     el.querySelector('b').textContent = c.name;
     el.querySelector('.desc').textContent = c.d;
     el.querySelector('.lat').textContent = answered ? L.views(c.v) : '';
@@ -128,6 +142,7 @@ function drawRound(k, answered) {
     $('bars').hidden = false;
     $('next').hidden = false;
     $('next').textContent = k + 1 >= game.rounds.length ? 'See your score' : 'Next';
+    if (k + 1 < game.rounds.length) { const n = at(k + 1); for (const c of [n.a, n.b]) if (c.img) new Image().src = c.img; }
   } else {
     $('out').textContent = '';
     $('bars').hidden = true;
