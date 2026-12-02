@@ -168,6 +168,31 @@ export function verdict(an, av, bn, bv) {
   return `${hn}: ${views(hv)}. ${ln}: ${views(lv)}.${t ? ` ${t[0].toUpperCase()}${t.slice(1)}.` : ''}`;
 }
 
+// What an article is read on a usual day: the median of its daily views over the 30 days
+// before the day played. A loser at 454,711 is a death or a game, not a famous name, and
+// "usually 177 a day" is what says so. A day with no views, or before the article existed,
+// is absent from the API's answer and counts as 0, so a new article reads as barely read
+// rather than as its few busy days. The median, so one spike in the month does not lift it.
+export const USUAL_DAYS = 30;
+const PER = 'https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user';
+const compact = (ms) => new Date(ms).toISOString().slice(0, 10).replace(/-/g, '');
+export function historyURL(t, ymd) {
+  const d = Date.parse(ymd + 'T00:00:00Z');
+  return `${PER}/${encodeURIComponent(t)}/daily/${compact(d - USUAL_DAYS * 86400000)}00/${compact(d - 86400000)}00`;
+}
+export function usual(json, n = USUAL_DAYS) {
+  const v = ((json && json.items) || []).map((i) => i.views).filter((x) => typeof x === 'number').slice(0, n);
+  while (v.length < n) v.push(0);
+  v.sort((x, y) => x - y);
+  return Math.round(n % 2 ? v[(n - 1) / 2] : (v[n / 2 - 1] + v[n / 2]) / 2);
+}
+export function usualText(name, v, u) {
+  if (u == null) return '';
+  if (u < 1) return `${name}: barely read the month before.`;
+  const how = v > u * 1.05 ? `${times(v, u)} that day` : v < u * 0.95 ? 'fewer than usual that day' : 'about the same that day';
+  return `${name}: about ${num(u)} a day the month before, ${how}.`;
+}
+
 // Wikimedia publishes a UTC day some hours after it ends. The day to try first is
 // yesterday in UTC; the page falls back one more day while that one is not out yet.
 export function utcDay(ms, back = 1) { return new Date(ms - back * 86400000).toISOString().slice(0, 10); }

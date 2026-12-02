@@ -221,5 +221,27 @@ eq('record: a perfect 10 is kept, not filtered out',
 eq('record text', [L.recordText(null), L.recordText({ played: 1, mean: 6, best: 6 }), L.recordText({ played: 3, mean: 20 / 3, best: 9 }), L.recordText({ played: 2, mean: 7, best: 8 })],
   ['', 'Your first day on record.', '3 days played · 6.7 right on average · best 9 / 10', '2 days played · 7 right on average · best 8 / 10']);
 
+// --- a usual day: the 30 days before, median, absent days as 0 -------------------------
+const hist = (vs) => ({ items: vs.map((views, k) => ({ article: 'X', timestamp: `202610${String(k + 1).padStart(2, '0')}00`, views })) });
+eq('history: the 30 days before the day, title encoded', [L.historyURL('AC/DC_(band)', '2026-10-26'), L.historyURL('X', '2026-03-01')],
+  ['https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/AC%2FDC_(band)/daily/2026092600/2026102500',
+   'https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/X/daily/2026013000/2026022800']);
+// 30 values 1..30, misordered, one spike: median of 15 and 16, the spike not lifting it.
+const month = Array.from({ length: 30 }, (_, k) => ((k * 7) % 30) + 1); month[3] = 500000;
+eq('usual: the median of thirty, a spike ignored', [L.usual(hist(month)), L.usual(hist(Array(30).fill(177)))], [16, 177]);
+eq('usual: odd counts and a lower median', [L.usual(hist([9, 1, 5]), 3), L.usual(hist([4, 2, 3, 1]), 4)], [5, 3]);
+eq('usual: a new article\'s missing days count as 0', [L.usual(hist(Array(14).fill(900))), L.usual(hist(Array(15).fill(900))), L.usual({ items: [] }), L.usual(null)],
+  [0, 450, 0, 0]);
+eq('usual text', [L.usualText('Haloti Ngata', 454711, 177), L.usualText('Karen Carpenter', 15295, 9800), L.usualText('A', 1000, 980),
+  L.usualText('B', 900, 1000), L.usualText('C', 5000, 0), L.usualText('D', 5000, null), L.usualText('E', 1049, 1000), L.usualText('F', 951, 1000), L.usualText('G', 1070, 1000)],
+  ['Haloti Ngata: about 177 a day the month before, 2,569 times as many that day.',
+   'Karen Carpenter: about 9,800 a day the month before, 56% more that day.',
+   'A: about 980 a day the month before, about the same that day.',
+   'B: about 1,000 a day the month before, fewer than usual that day.',
+   'C: barely read the month before.', '',
+   'E: about 1,000 a day the month before, about the same that day.',
+   'F: about 1,000 a day the month before, about the same that day.',
+   'G: about 1,000 a day the month before, 7% more that day.']);
+
 console.log(`${fail ? 'FAILED' : 'ok'}: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

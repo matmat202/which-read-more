@@ -81,6 +81,14 @@ const side = (i) => ({ t: CANDS[i].t, name: L.nice(CANDS[i].t), v: CANDS[i].v, d
 const at = (k) => { const [i, j] = game.rounds[k]; return { a: side(i), b: side(j) }; };
 const marks = () => game.picks.map((p, k) => { const { a, b } = at(k); return L.isRight(a.v, b.v, p); });
 const wiki = (t) => `https://en.wikipedia.org/wiki/${encodeURIComponent(t)}`;
+// Each shown article's usual day, asked for when its round is drawn so the answer does not
+// wait on it, and shown only after. 404 is the API's "no views in that month": a new article.
+// Any other failure leaves the line out rather than guessing.
+const USUAL = new Map();
+const usualOf = (t) => {
+  if (!USUAL.has(t)) USUAL.set(t, getJSON(L.historyURL(t, DAY)).then((j) => L.usual(j), (e) => (e.status === 404 ? 0 : null)));
+  return USUAL.get(t);
+};
 
 function render() {
   const k = game.picks.length, done = k >= game.rounds.length;
@@ -144,6 +152,7 @@ function drawRound(k, answered) {
     $('next').textContent = k + 1 >= game.rounds.length ? 'See your score' : 'Next';
     if (k + 1 < game.rounds.length) { const n = at(k + 1); for (const c of [n.a, n.b]) if (c.img) new Image().src = c.img; }
   } else {
+    usualOf(a.t); usualOf(b.t);
     $('out').textContent = '';
     $('bars').hidden = true;
     $('next').hidden = true;
@@ -182,7 +191,15 @@ function drawBars(a, b) {
   link.href = `https://pageviews.wmcloud.org/?project=en.wikipedia.org&platform=all-access&agent=user&start=${DAY}&end=${DAY}&pages=${encodeURIComponent(a.t)}|${encodeURIComponent(b.t)}`;
   link.textContent = 'Wikimedia pageviews';
   note.append(`Views on English Wikipedia, ${L.longDay(DAY)} (UTC), from `, link, '.');
-  $('bars').replaceChildren(...rows, note);
+  // Why it went the way it did: a spike reads as one, a steady favourite as one.
+  const us = document.createElement('p'); us.className = 'usual';
+  Promise.all([a, b].map((c) => usualOf(c.t))).then((u) => {
+    if (!us.isConnected) return; // the round moved on: never write into a stale panel
+    us.replaceChildren(...[a, b].map((c, i) => L.usualText(c.name, c.v, u[i])).filter(Boolean).map((t) => {
+      const line = document.createElement('span'); line.textContent = t; return line;
+    }));
+  });
+  $('bars').replaceChildren(...rows, us, note);
 }
 
 function drawEnd() {
