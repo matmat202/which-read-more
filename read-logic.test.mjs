@@ -242,6 +242,22 @@ eq('usual text', [L.usualText('Haloti Ngata', 454711, 177), L.usualText('Karen C
    'E: about 1,000 a day the month before, about the same that day.',
    'F: about 1,000 a day the month before, about the same that day.',
    'G: about 1,000 a day the month before, 7% more that day.']);
+// The edges themselves: the cases above sit one off each of them (1049 under 1050, 951 over 950),
+// which left `>` -> `>=`, `<` -> `<=` and the `u < 1` guard's bound all alive (bin/mutwatch
+// 2026-12-02). v EXACTLY on u * 1.05 and u * 0.95 is still "about the same"; u == 20 puts both
+// edges on whole views (21 and 19); u == 1 is read once a day, not "barely read".
+eq('usual text: v exactly on both edges is still about the same',
+  [L.usualText('H', 1050, 1000), L.usualText('I', 950, 1000), L.usualText('N', 21, 20), L.usualText('O', 19, 20)],
+  ['H: about 1,000 a day the month before, about the same that day.',
+   'I: about 1,000 a day the month before, about the same that day.',
+   'N: about 20 a day the month before, about the same that day.',
+   'O: about 20 a day the month before, about the same that day.']);
+eq('usual text: one a day is a real usual, not barely read',
+  [L.usualText('J', 5000, 1), L.usualText('K', 1, 1), L.usualText('M', 0, 1), L.usualText('P', 5, 0)],
+  ['J: about 1 a day the month before, 5,000 times as many that day.',
+   'K: about 1 a day the month before, about the same that day.',
+   'M: about 1 a day the month before, fewer than usual that day.',
+   'P: barely read the month before.']);
 
 console.log(`${fail ? 'FAILED' : 'ok'}: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
