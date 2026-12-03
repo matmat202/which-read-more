@@ -259,6 +259,25 @@ export function recordText(r) {
   return `${r.played} days played · ${mean} right on average · best ${r.best} / 10`;
 }
 
+// The end screen's week: seven days, oldest first, each with the player's score or null
+// for a day not finished. The ten just played is always in it. A latest ten ends the week; an
+// earlier day sits with up to three days after it, never past the day before yesterday,
+// the last day `dayAfter` will link. Nothing before the API's first day.
+export const WEEK = 7;
+export function week(scores, day, past, ms) {
+  const step = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10);
+  let last = day;
+  if (past) for (let k = 0; k < 3 && step(last, 1) < utcDay(ms); k++) last = step(last, 1);
+  const out = [];
+  for (let k = WEEK - 1; k >= 0; k--) {
+    const d = step(last, -k);
+    if (d < FIRST_DAY) continue;
+    const n = scores && scores[d];
+    out.push({ day: d, score: Number.isInteger(n) && n >= 0 && n <= 10 ? n : null });
+  }
+  return out;
+}
+
 // Consecutive data days played, ending at `today` or the day before.
 export function streak(days, today) {
   const have = new Set(days);

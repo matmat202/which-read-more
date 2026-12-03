@@ -213,6 +213,21 @@ function drawEnd() {
   const scores = store.get('wrm:scores', {});
   if (!game.practice && m.length === game.rounds.length) { scores[DAY] = score; store.set('wrm:scores', scores); }
   $('record').textContent = game.practice ? '' : L.recordText(L.record(scores));
+  // The week around the day played: what you scored, and each day you have not finished one
+  // tap away. The scores were kept for every day but only ever shown as an average, and a
+  // missed day was reachable only by stepping back through "the day before" links.
+  $('week').hidden = game.practice;
+  $('week').replaceChildren(...(game.practice ? [] : L.week(scores, DAY, PAST, Date.now()).map((w) => {
+    const li = document.createElement('li');
+    const el = document.createElement(w.day === DAY ? 'span' : 'a');
+    if (w.day === DAY) el.setAttribute('aria-current', 'date'); else el.href = `?day=${w.day}`;
+    if (w.score == null) el.className = 'open';
+    const wd = document.createElement('span'); wd.className = 'wd'; wd.textContent = L.longDay(w.day).slice(0, 3);
+    const sc = document.createElement('span'); sc.className = 'sc'; sc.textContent = w.score == null ? 'play' : String(w.score);
+    el.title = `${L.longDay(w.day)}: ${w.score == null ? 'not played yet' : `${w.score} / 10`}`;
+    el.append(wd, sc); li.append(el);
+    return li;
+  })));
   const s = L.streak(store.get('wrm:days', []), DAY);
   $('streak').textContent = game.practice || PAST ? `${game.practice ? 'Practice rounds' : 'Earlier days'} do not count toward your streak.`
     : `${s === 1 ? 'First day of a streak' : `${s}-day streak`}. A new ten when the next day's numbers are out.`;

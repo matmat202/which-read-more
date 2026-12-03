@@ -80,6 +80,11 @@ ol.recap li .m{font-weight:700;width:1.2em;flex:none}
 ol.recap li .m.y{color:var(--good)}ol.recap li .m.n{color:var(--bad)}
 ol.recap li .t{flex:1;min-width:0;line-height:1.6}ol.recap li .t a{color:var(--ink);text-decoration-color:var(--ink-3);text-underline-offset:2px}
 ol.recap li .d{color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+ol.week{list-style:none;margin:10px auto 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:420px}
+ol.week li>*{display:grid;gap:1px;padding:6px 0;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);text-decoration:none;font-variant-numeric:tabular-nums}
+ol.week .wd{font-size:11px;color:var(--ink-2)}ol.week .sc{font-size:16px;font-weight:700}
+ol.week .open .sc{font-size:12px;font-weight:600;color:var(--accent)}
+ol.week [aria-current]{border:2px solid var(--accent)}
 footer{font-size:12px;color:var(--ink-2);line-height:1.5;margin:18px 2px 8px}
 [hidden]{display:none!important}
 @media (max-width:480px){.pick button b{font-size:17px}.pick .key{display:none}.bars .row{grid-template-columns:minmax(0,8em) 1fr}}
@@ -107,6 +112,7 @@ footer{font-size:12px;color:var(--ink-2);line-height:1.5;margin:18px 2px 8px}
   <div class="score" id="score"></div>
   <p id="streak"></p>
   <p id="record"></p>
+  <ol class="week" id="week" aria-label="Your week" hidden></ol>
   <div class="go">
     <button type="button" id="share">Copy result</button>
     <button type="button" id="practice" class="ghost">Practice ten more</button>

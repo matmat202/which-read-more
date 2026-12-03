@@ -207,6 +207,21 @@ if (existsSync(fix + 'all.json') && existsSync(factFile)) {
   eq('real: it took two bans, of the two undescribed picks', [tries, [...ban]], [2, ['2026_Israeli_legislative_election', 'List_of_presidents_of_the_United_States']]);
 } else ok('real: data/2026-10-26/ and test/facts.json exist (run capture.py, test/facts.py)', false);
 
+// The end screen's week. Days of the latest ten end it; an earlier day gets up to three
+// after it, stopping short of yesterday; 0 and 10 are scores, junk is not.
+const WNOW = Date.parse('2026-10-27T12:00:00Z');
+const wk = (w) => w.map((x) => `${x.day.slice(5)}:${x.score}`).join(' ');
+eq('week: the latest ten ends it, each finished day scored',
+  wk(L.week({ '2026-10-26': 7, '2026-10-22': 0, '2026-10-20': 10, '2026-10-19': 5, '2026-10-24': 11, '2026-10-23': 'a', '2026-10-21': -1 }, '2026-10-26', false, WNOW)),
+  '10-20:10 10-21:null 10-22:0 10-23:null 10-24:null 10-25:null 10-26:7');
+eq('week: an earlier day sits with the three days after it', wk(L.week({ '2026-10-10': 4, '2026-10-13': 2 }, '2026-10-10', true, WNOW)),
+  '10-07:null 10-08:null 10-09:null 10-10:4 10-11:null 10-12:null 10-13:2');
+eq('week: never reaches yesterday', [L.week({}, '2026-10-24', true, WNOW).at(-1).day, L.week({}, '2026-10-25', true, WNOW).at(-1).day,
+  L.week({}, '2026-10-23', true, WNOW).at(-1).day], ['2026-10-25', '2026-10-25', '2026-10-25']);
+eq('week: nothing before the first day', L.week({}, '2015-07-02', true, WNOW).map((x) => x.day),
+  ['2015-07-01', '2015-07-02', '2015-07-03', '2015-07-04', '2015-07-05']);
+eq('week: across a month end', L.week({}, '2026-03-02', false, WNOW).map((x) => x.day.slice(5)), ['02-24', '02-25', '02-26', '02-27', '02-28', '03-01', '03-02']);
+
 // The record across days. Five days (three-element order traps a two-element bug).
 eq('record', L.record({ '2026-10-24': 6, '2026-10-26': 9, '2026-10-25': 4, '2026-10-27': 7, '2026-10-28': 7 }), { played: 5, mean: 6.6, best: 9 });
 eq('record: nothing yet', L.record({}), null);
