@@ -86,11 +86,23 @@ const blocked = [['Bonnie_Blue', 'English pornographic film actress (born 1999)'
   ['Coprophilia', 'Sexual paraphilia involving feces'], ['Deaths_in_2026', 'List'], ['Killing_of_the_Clancy_children', '2023 triple filicide'],
   ['Amiet_market_massacre', '2026 airstrike in Abyei'], ['Aberfan_disaster', '1966 Welsh colliery disaster'], ['Some_film', 'Erotic thriller'],
   ['Someone', 'American rapist'], ['A_model', 'Adult model'], ['Nude_beach', 'Beach'], ['Escort_(film)', '2026 film'], ['Death_of_X', '2026 event'],
-  ['Assassination_of_Y', 'Killing of a politician'], ['Brasília_attack', 'Storming'], ['Canopy', 'Station canopy collapse'], ['Abuse', 'x']];
+  ['Assassination_of_Y', 'Killing of a politician'], ['Brasília_attack', 'Storming'], ['Canopy', 'Station canopy collapse'], ['Abuse', 'x'],
+  // Each passed until 2026-12-05; the descriptions are Wikipedia's own. The bare title or the
+  // bare description is enough for each, so every word has a case only it blocks.
+  ['Execution_by_firing_squad', 'Execution by multiple shooters on command'], ['Execution_of_X', 'x'], ['Omagh_bombing', '1998 car bombing in Northern Ireland'],
+  ['Duluth_lynchings', '1920 lynchings of African-Americans in Minnesota'], ['Lynching_of_Dipu_Chandra_Das', '2025 crime in Bangladesh'],
+  ['Clayton_Lockett', '2014 botched execution in Oklahoma, U.S.'], ['Kenneth_Eugene_Smith', 'First execution via nitrogen hypoxia'],
+  ['Public_execution', 'Capital punishment carried out in public view'], ['Erfan_Soltani', 'Death sentence issued by the government of Iran'],
+  ['Death_row', 'Prisoners awaiting execution'], ['Ghost_Ship', '2016 California underground warehouse party inferno'],
+  ['Grenfell', '2017 fatal fire in West London'], ['The_Station_nightclub_fire', '2003 fire in Rhode Island'], ['Some_tower_fire', 'x']];
 eq('blocked, by title or description', blocked.filter(([t, d]) => L.allowed(t, A(d))).map(([t]) => t), []);
 const kept = [['Meghan,_Duchess_of_Sussex', 'American member of the British royal family (born 1981)'], ['Adultery_(TV_series)', 'British television series'],
   ['XXXTentacion', 'American rapper and singer-songwriter (1998–2018)'], ['XXXX_(beer)', 'Australian brand of beer'], ['World_War_II', 'Global conflict from 1939 to 1945'],
-  ['Essex', 'County of England'], ['Grapefruit', 'Citrus fruit'], ['The_Rapture', 'Christian belief']];
+  ['Essex', 'County of England'], ['Grapefruit', 'Citrus fruit'], ['The_Rapture', 'Christian belief'],
+  ['Jujutsu_Kaisen:_Execution', 'Japanese anime television series'], ['Death_Row_Records', 'American record label'],
+  ['Inferno_(Dante)', "First part of Dante Alighieri's Divine Comedy"], ['The_Hunger_Games:_Catching_Fire', '2013 film by Francis Lawrence'],
+  ['David_Lynch', 'American filmmaker (1946–2025)'], ['Jensen_Huang', 'Taiwanese-American business executive (born 1963)'],
+  ['Brown_Bombers', 'Nickname of a football team'], ['Executive_order', 'Directive issued by a head of state']];
 eq('kept: near misses are not blocked', kept.filter(([t, d]) => !L.allowed(t, A(d))).map(([t]) => t), []);
 
 const api = { query: { normalized: [{ from: 'Al_Pacino', to: 'Al Pacino' }, { from: 'USA', to: 'USA' }],

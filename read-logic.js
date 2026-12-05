@@ -32,6 +32,12 @@ const BLOCK = new RegExp([
   '\\bxxx\\b', 'xnxx', 'xhamster', 'xvideos', 'onlyfans', 'hentai', 'escort',
   'murder', 'killer', '\\bkilling', 'massacre', 'shooting', 'stabbing', 'suicide', 'terror', '\\battacks?\\b', 'genocide',
   '\\brap(e|ist)\\b', 'filicide', 'abuse', 'disaster', 'collapse', 'airstrike', 'assassinat', '^deaths in', '^death of',
+  // Found live on 2026-12-04, when "Execution by firing squad" was in the day's ten: over the
+  // year's top lists 17 bombings, executions, lynchings and deadly fires passed the words above
+  // ("Omagh bombing: 1998 car bombing", "Grenfell Tower fire: 2017 fatal fire in West London").
+  // Narrow on purpose: "Jujutsu Kaisen: Execution", Death Row Records and Single's Inferno stay.
+  '\\bbombings?\\b', '\\blynchings?\\b', '\\bexecution (by|of|via)\\b', 'botched execution', 'capital punishment',
+  'death sentence', '\\bdeath row\\b(?! records)', '\\b(warehouse|tower|nightclub|club|building|hotel|factory|party|school) (fire|inferno)\\b', 'fatal fire',
 ].join('|'));
 
 export const nice = (t) => t.replace(/_/g, ' ');

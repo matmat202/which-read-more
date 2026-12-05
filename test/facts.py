@@ -19,7 +19,10 @@ WORDS = ["porn", "sexual", r"\bsex\b", "sex offender", "erotic", "paraphilia", "
          r"\badult model", r"\badult entertain", r"\bxxx\b", "xnxx", "xhamster", "xvideos", "onlyfans", "hentai", "escort",
          "murder", "killer", r"\bkilling", "massacre", "shooting", "stabbing", "suicide", "terror", r"\battack\b", r"\battacks\b",
          "genocide", r"\brape\b", r"\brapist\b", "filicide", "abuse", "disaster", "collapse", "airstrike", "assassinat",
-         "^deaths in", "^death of"]
+         "^deaths in", "^death of",
+         r"\bbombing\b", r"\bbombings\b", r"\blynching\b", r"\blynchings\b", r"\bexecution by\b", r"\bexecution of\b",
+         r"\bexecution via\b", "botched execution", "capital punishment", "death sentence", r"\bdeath row\b(?! records)",
+         r"\b(?:warehouse|tower|nightclub|club|building|hotel|factory|party|school) (?:fire|inferno)\b", "fatal fire"]
 
 
 def articles(name):
