@@ -94,7 +94,17 @@ const blocked = [['Bonnie_Blue', 'English pornographic film actress (born 1999)'
   ['Clayton_Lockett', '2014 botched execution in Oklahoma, U.S.'], ['Kenneth_Eugene_Smith', 'First execution via nitrogen hypoxia'],
   ['Public_execution', 'Capital punishment carried out in public view'], ['Erfan_Soltani', 'Death sentence issued by the government of Iran'],
   ['Death_row', 'Prisoners awaiting execution'], ['Ghost_Ship', '2016 California underground warehouse party inferno'],
-  ['Grenfell', '2017 fatal fire in West London'], ['The_Station_nightclub_fire', '2003 fire in Rhode Island'], ['Some_tower_fire', 'x']];
+  ['Grenfell', '2017 fatal fire in West London'], ['The_Station_nightclub_fire', '2003 fire in Rhode Island'], ['Some_tower_fire', 'x'],
+  // Each passed until 2026-12-06, the first five in the live pools of 3-5 December.
+  ['Olympic_Airways_Flight_411', '1978 aviation accident in Greece'], ['Some_flight', 'Aviation incident'],
+  ['2018_Horizon_Air_Q400', 'Aircraft crash in United States'], ['Twilight_Zone_accident', '1982 helicopter crash in California, US'],
+  ['Some_train', 'Train crash'], ['Some_bus', 'Bus crashes'], ['Some_plane', 'Plane crash'], ['Some_ferry', 'Ferry crash'], ['Some_airplane', 'Airplane crash'],
+  ['Santiago_de_Compostela_derailment', 'x'], ['Seoul_Halloween_crowd_crush', 'x'],
+  ['American_Airlines_Flight_11', '9/11 hijacked passenger flight'], ['Indian_Airlines_Flight_814', '1999 Indian aircraft hijacking'],
+  ['1971_Kurchatov_Institute', 'Nuclear accidents in the Soviet Union'], ['Goiânia_accident', '1987 radioactive contamination incident in Brazil'],
+  ['Some_reactor', 'Criticality incident'], ['Some_lab', 'Radiation accident'],
+  ['2026_Namhkam_Township', 'Explosion in Myanmar'], ['Some_plant', 'Explosions at a chemical plant'],
+  ['2026_Dhekunu_Kandu_cave', 'Diving incident in the Maldives'], ['Some_cave', 'Diving accidents']];
 eq('blocked, by title or description', blocked.filter(([t, d]) => L.allowed(t, A(d))).map(([t]) => t), []);
 const kept = [['Meghan,_Duchess_of_Sussex', 'American member of the British royal family (born 1981)'], ['Adultery_(TV_series)', 'British television series'],
   ['XXXTentacion', 'American rapper and singer-songwriter (1998–2018)'], ['XXXX_(beer)', 'Australian brand of beer'], ['World_War_II', 'Global conflict from 1939 to 1945'],
@@ -102,7 +112,11 @@ const kept = [['Meghan,_Duchess_of_Sussex', 'American member of the British roya
   ['Jujutsu_Kaisen:_Execution', 'Japanese anime television series'], ['Death_Row_Records', 'American record label'],
   ['Inferno_(Dante)', "First part of Dante Alighieri's Divine Comedy"], ['The_Hunger_Games:_Catching_Fire', '2013 film by Francis Lawrence'],
   ['David_Lynch', 'American filmmaker (1946–2025)'], ['Jensen_Huang', 'Taiwanese-American business executive (born 1963)'],
-  ['Brown_Bombers', 'Nickname of a football team'], ['Executive_order', 'Directive issued by a head of state']];
+  ['Brown_Bombers', 'Nickname of a football team'], ['Executive_order', 'Directive issued by a head of state'],
+  ['Crash_Bandicoot', 'Video game franchise'], ['Air_Crash_Investigation', 'Canadian documentary television series'],
+  ['Hijack_(TV_series)', 'Thriller television series'], ['Cambrian_explosion', 'Burst of evolutionary diversification'],
+  ['Nuclear_power', 'Use of nuclear reactions to produce electricity'], ['Train_to_Busan', '2016 South Korean film'],
+  ['Carolina_Hurricanes', 'Ice hockey team in North Carolina'], ['Diving_(sport)', 'Sport of jumping into water']];
 eq('kept: near misses are not blocked', kept.filter(([t, d]) => !L.allowed(t, A(d))).map(([t]) => t), []);
 
 const api = { query: { normalized: [{ from: 'Al_Pacino', to: 'Al Pacino' }, { from: 'USA', to: 'USA' }],

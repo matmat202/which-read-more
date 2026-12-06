@@ -22,7 +22,11 @@ WORDS = ["porn", "sexual", r"\bsex\b", "sex offender", "erotic", "paraphilia", "
          "^deaths in", "^death of",
          r"\bbombing\b", r"\bbombings\b", r"\blynching\b", r"\blynchings\b", r"\bexecution by\b", r"\bexecution of\b",
          r"\bexecution via\b", "botched execution", "capital punishment", "death sentence", r"\bdeath row\b(?! records)",
-         r"\b(?:warehouse|tower|nightclub|club|building|hotel|factory|party|school) (?:fire|inferno)\b", "fatal fire"]
+         r"\b(?:warehouse|tower|nightclub|club|building|hotel|factory|party|school) (?:fire|inferno)\b", "fatal fire",
+         r"\baviation (?:accidents?|incidents?)\b", r"\b(?:aircraft|airplane|plane|helicopter|train|bus|ferry) crash(?:es)?\b",
+         r"\bderailments?\b", "crowd crush", r"\bhijacked\b", r"\bhijacking\b",
+         r"\b(?:nuclear|criticality|radiation|radioactive) (?:accidents?|incidents?|contamination)\b",
+         r"\bexplosions? (?:in|at)\b", r"\bdiving (?:accidents?|incidents?)\b"]
 
 
 def articles(name):

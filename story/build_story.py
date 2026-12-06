@@ -46,7 +46,10 @@ BLOCK = re.compile("|".join([
     r"\brap(e|ist)\b", "filicide", "abuse", "disaster", "collapse", "airstrike", "assassinat", "^deaths in", "^death of",
     r"\bbombings?\b", r"\blynchings?\b", r"\bexecution (by|of|via)\b", "botched execution", "capital punishment",
     "death sentence", r"\bdeath row\b(?! records)", r"\b(warehouse|tower|nightclub|club|building|hotel|factory|party|school) (fire|inferno)\b",
-    "fatal fire"]))
+    "fatal fire",
+    r"\baviation (accidents?|incidents?)\b", r"\b(aircraft|airplane|plane|helicopter|train|bus|ferry) crash(es)?\b",
+    r"\bderailments?\b", "crowd crush", r"\bhijack(ed|ing)\b", r"\b(nuclear|criticality|radiation|radioactive) (accidents?|incidents?|contamination)\b",
+    r"\bexplosions? (in|at)\b", r"\bdiving (accidents?|incidents?)\b"]))
 M32 = 0xFFFFFFFF
 
 

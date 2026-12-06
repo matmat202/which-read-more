@@ -38,6 +38,13 @@ const BLOCK = new RegExp([
   // Narrow on purpose: "Jujutsu Kaisen: Execution", Death Row Records and Single's Inferno stay.
   '\\bbombings?\\b', '\\blynchings?\\b', '\\bexecution (by|of|via)\\b', 'botched execution', 'capital punishment',
   'death sentence', '\\bdeath row\\b(?! records)', '\\b(warehouse|tower|nightclub|club|building|hotel|factory|party|school) (fire|inferno)\\b', 'fatal fire',
+  // Found live on 2026-12-06: "1978 aviation accident in Greece", "Nuclear accidents in the
+  // Soviet Union" and a Maldives cave-diving incident in three days' pools, and over the year's
+  // pool 17 more (nine air crashes, the 9/11 flights, a derailment, the Seoul crowd crush).
+  // 20 dropped and nothing else; Crash Bandicoot, Air Crash Investigation, Hijack (TV series) and the Cambrian explosion stay.
+  '\\baviation (accidents?|incidents?)\\b', '\\b(aircraft|airplane|plane|helicopter|train|bus|ferry) crash(es)?\\b',
+  '\\bderailments?\\b', 'crowd crush', '\\bhijack(ed|ing)\\b', '\\b(nuclear|criticality|radiation|radioactive) (accidents?|incidents?|contamination)\\b',
+  '\\bexplosions? (in|at)\\b', '\\bdiving (accidents?|incidents?)\\b',
 ].join('|'));
 
 export const nice = (t) => t.replace(/_/g, ' ');
