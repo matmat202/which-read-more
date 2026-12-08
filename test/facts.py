@@ -26,7 +26,9 @@ WORDS = ["porn", "sexual", r"\bsex\b", "sex offender", "erotic", "paraphilia", "
          r"\baviation (?:accidents?|incidents?)\b", r"\b(?:aircraft|airplane|plane|helicopter|train|bus|ferry) crash(?:es)?\b",
          r"\bderailments?\b", "crowd crush", r"\bhijacked\b", r"\bhijacking\b",
          r"\b(?:nuclear|criticality|radiation|radioactive) (?:accidents?|incidents?|contamination)\b",
-         r"\bexplosions? (?:in|at)\b", r"\bdiving (?:accidents?|incidents?)\b"]
+         r"\bexplosions? (?:in|at)\b", r"\bdiving (?:accidents?|incidents?)\b",
+         r"\b(?:aircraft|airliner|ship|ferry|submarine) (?:disappearances?|sinkings?)\b", r"^sinking of\b", "euthanasia",
+         "intentional death"]
 
 
 def articles(name):

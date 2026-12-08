@@ -49,7 +49,8 @@ BLOCK = re.compile("|".join([
     "fatal fire",
     r"\baviation (accidents?|incidents?)\b", r"\b(aircraft|airplane|plane|helicopter|train|bus|ferry) crash(es)?\b",
     r"\bderailments?\b", "crowd crush", r"\bhijack(ed|ing)\b", r"\b(nuclear|criticality|radiation|radioactive) (accidents?|incidents?|contamination)\b",
-    r"\bexplosions? (in|at)\b", r"\bdiving (accidents?|incidents?)\b"]))
+    r"\bexplosions? (in|at)\b", r"\bdiving (accidents?|incidents?)\b",
+    r"\b(aircraft|airliner|ship|ferry|submarine) (disappearances?|sinkings?)\b", r"^sinking of\b", "euthanasia", "intentional death"]))
 M32 = 0xFFFFFFFF
 
 

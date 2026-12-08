@@ -104,7 +104,11 @@ const blocked = [['Bonnie_Blue', 'English pornographic film actress (born 1999)'
   ['1971_Kurchatov_Institute', 'Nuclear accidents in the Soviet Union'], ['Goiânia_accident', '1987 radioactive contamination incident in Brazil'],
   ['Some_reactor', 'Criticality incident'], ['Some_lab', 'Radiation accident'],
   ['2026_Namhkam_Township', 'Explosion in Myanmar'], ['Some_plant', 'Explosions at a chemical plant'],
-  ['2026_Dhekunu_Kandu_cave', 'Diving incident in the Maldives'], ['Some_cave', 'Diving accidents']];
+  ['2026_Dhekunu_Kandu_cave', 'Diving incident in the Maldives'], ['Some_cave', 'Diving accidents'],
+  // Each passed until 2026-12-07, the first in that day's live pool.
+  ['Malaysia_Airlines_Flight_370', '2014 aircraft disappearance'], ['Some_jet', 'Airliner disappearances'],
+  ['Some_cruise', 'Ship sinking'], ['Some_boat', 'Ferry sinkings'], ['Some_sub', 'Submarine disappearance'],
+  ['Sinking_of_X', 'x'], ['Noelia_Castillo_euthanasia_case', 'x'], ['Noelia_Castillo', '2026 intentional death of Spanish woman']];
 eq('blocked, by title or description', blocked.filter(([t, d]) => L.allowed(t, A(d))).map(([t]) => t), []);
 const kept = [['Meghan,_Duchess_of_Sussex', 'American member of the British royal family (born 1981)'], ['Adultery_(TV_series)', 'British television series'],
   ['XXXTentacion', 'American rapper and singer-songwriter (1998–2018)'], ['XXXX_(beer)', 'Australian brand of beer'], ['World_War_II', 'Global conflict from 1939 to 1945'],
@@ -116,7 +120,9 @@ const kept = [['Meghan,_Duchess_of_Sussex', 'American member of the British roya
   ['Crash_Bandicoot', 'Video game franchise'], ['Air_Crash_Investigation', 'Canadian documentary television series'],
   ['Hijack_(TV_series)', 'Thriller television series'], ['Cambrian_explosion', 'Burst of evolutionary diversification'],
   ['Nuclear_power', 'Use of nuclear reactions to produce electricity'], ['Train_to_Busan', '2016 South Korean film'],
-  ['Carolina_Hurricanes', 'Ice hockey team in North Carolina'], ['Diving_(sport)', 'Sport of jumping into water']];
+  ['Carolina_Hurricanes', 'Ice hockey team in North Carolina'], ['Diving_(sport)', 'Sport of jumping into water'],
+  ['The_Sinking_City', 'Video game set in a flooded town'], ['Aircraft_carrier', 'Warship that serves as a seagoing airbase'],
+  ['Disappearing_polymorph', 'Phenomenon in materials science'], ['Some_trick', 'Ship disappearing illusion'], ['Death_(personification)', 'Personification of death']];
 eq('kept: near misses are not blocked', kept.filter(([t, d]) => !L.allowed(t, A(d))).map(([t]) => t), []);
 
 const api = { query: { normalized: [{ from: 'Al_Pacino', to: 'Al Pacino' }, { from: 'USA', to: 'USA' }],

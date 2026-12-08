@@ -45,6 +45,11 @@ const BLOCK = new RegExp([
   '\\baviation (accidents?|incidents?)\\b', '\\b(aircraft|airplane|plane|helicopter|train|bus|ferry) crash(es)?\\b',
   '\\bderailments?\\b', 'crowd crush', '\\bhijack(ed|ing)\\b', '\\b(nuclear|criticality|radiation|radioactive) (accidents?|incidents?|contamination)\\b',
   '\\bexplosions? (in|at)\\b', '\\bdiving (accidents?|incidents?)\\b',
+  // Found live on 2026-12-07: "Malaysia Airlines Flight 370: 2014 aircraft disappearance". The
+  // euthanasia case left as a gray area on 12-06 ("2026 intentional death of Spanish woman") is
+  // a death chosen, which the footer's "suicide" covers. Over the year's pool these two drop and
+  // nothing else; the Costa Concordia and Sewol sinkings were already out on "disaster".
+  '\\b(aircraft|airliner|ship|ferry|submarine) (disappearances?|sinkings?)\\b', '^sinking of\\b', 'euthanasia', 'intentional death',
 ].join('|'));
 
 export const nice = (t) => t.replace(/_/g, ' ');
