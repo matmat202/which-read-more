@@ -62,7 +62,7 @@ h2.q{font-size:18px;margin:6px 0 10px;text-align:center}
 .what{color:var(--ink-2);font-size:13px;text-align:center;margin:-6px 0 10px}
 .bars{display:grid;gap:8px;padding:10px}
 .bars .row{display:grid;grid-template-columns:minmax(0,13em) 1fr;gap:8px;align-items:center;font-size:13px}
-.bars .row a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bars .row a{overflow-wrap:anywhere}
 .bars .track{height:14px;background:var(--ground);border-radius:7px;overflow:hidden}
 .bars .fill{height:100%;border-radius:7px}
 .bars .a .fill{background:var(--a)}.bars .b .fill{background:var(--b)}
@@ -87,7 +87,7 @@ ol.week .open .sc{font-size:12px;font-weight:600;color:var(--accent)}
 ol.week [aria-current]{border:2px solid var(--accent)}
 footer{font-size:12px;color:var(--ink-2);line-height:1.5;margin:18px 2px 8px}
 [hidden]{display:none!important}
-@media (max-width:480px){.pick button b{font-size:17px}.pick .key{display:none}.bars .row{grid-template-columns:minmax(0,8em) 1fr}}
+@media (max-width:480px){.pick button b{font-size:17px}.pick .key{display:none}.bars .row{grid-template-columns:minmax(0,1fr);gap:3px}}
 </style>
 </head>
 <body>
