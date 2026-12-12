@@ -306,5 +306,30 @@ eq('usual text: one a day is a real usual, not barely read',
    'M: about 1 a day the month before, fewer than usual that day.',
    'P: barely read the month before.']);
 
+
+// --- the anchors: ^ and $ are load-bearing, and only off-centre text shows it ------------
+// mutwatch 2026-12-08: dropping ^ or $ from four regexes here survived the suite, because
+// every example it had put the matched text at the start AND the end of the string. These
+// put it in the middle instead.
+{
+  // NS: a namespace prefix only counts at the front, and Main_Page only as the whole title.
+  const ns = list([['Real_Talk:_Season_2', 5000], ['Main_Page_2', 4000], ['Main_Page', 9000],
+    ['Talk:Foo', 3000], ['Normal_Page', 2000]]);
+  eq('ns: a colon mid-title is not a namespace, and Main_Page_2 is an article',
+    L.candidates(ns, list([])).map((c) => c.t), ['Real_Talk:_Season_2', 'Main_Page_2', 'Normal_Page']);
+
+  // thumb: the host must START the URL. A wikimedia URL inside somebody else's query is not one.
+  eq('thumb: wikimedia inside another host\'s query is not a thumbnail',
+    L.thumb({ source: 'https://x.test/?u=https://upload.wikimedia.org/a.png' }), '');
+  eq('thumb: the real host still passes, tracking stripped',
+    L.thumb({ source: 'https://upload.wikimedia.org/a.png?x=1' }), 'https://upload.wikimedia.org/a.png');
+
+  // record(): a corrupted store key is not a day at either end.
+  eq('record: junk either side of a date is not a day', L.record({ '2026-01-02x': 5, 'x2026-01-03': 9, '2026-01-04': 7 }),
+    { played: 1, mean: 7, best: 7 });
+  // The control: three well-formed days all count, so the line above is about the keys.
+  eq('record: three real days all count', L.record({ '2026-01-02': 5, '2026-01-03': 9, '2026-01-04': 7 }).played, 3);
+}
+
 console.log(`${fail ? 'FAILED' : 'ok'}: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
